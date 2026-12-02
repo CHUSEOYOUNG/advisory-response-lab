@@ -32,3 +32,7 @@
 | 03 | React 서버 컴포넌트 | 버전은 해당되지만 기능을 쓰지 않는 경우의 판정 | 예정 |
 | 04 | PostgreSQL 다건 CVE | 사용 기능 기준으로 다수 CVE 분류 | 예정 |
 | 05 | Java 사전 공지 | 권고가 오기 전에 SBOM이 있어야 하는 이유 | 예정 |
+
+## 관련 저장소
+
+- [webgoat-sast-sca-lab](https://github.com/CHUSEOYOUNG/webgoat-sast-sca-lab) — OWASP WebGoat를 대상으로 SAST·SCA 도구 결과를 직접 판정하고, 재현·수정·재검증까지 기록한 실습입니다. 이 저장소가 "알려진 취약점 권고에 대응하는 과정"이라면, 그쪽은 "도구로 직접 찾고 실제 위험인지 판단하는 과정"입니다.
