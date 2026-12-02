@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # 런타임 판정은 코드가 안 바뀌어도 새 권고가 나오면 결과가 달라지므로 매주 한 번 돌린다
+    - cron: "17 0 * * 1"
+
+jobs:
+  case01-upload-lab:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cases/01-file-upload-solution/upload-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: 조치 전후 비교 테스트
+        run: mvn -B test
+
+  case02-node-runtime:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cases/02-node-runtime/runtime-check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: cases/02-node-runtime/runtime-check/.nvmrc
+      - name: 판정 로직 테스트
+        run: npm test
+      - name: CI 런타임이 권고 기준을 만족하는지 확인 (취약하면 실패)
+        run: node check-node-runtime.mjs

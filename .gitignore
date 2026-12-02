@@ -1,0 +1,15 @@
+# 빌드 결과
+target/
+*.class
+
+# upload-lab 실행 시 생기는 업로드 폴더
+data/
+
+# scanner-blindspot 실행 결과물 (결과는 README 표에 옮겨 적기)
+cases/01-file-upload-solution/scanner-blindspot/sample/
+cases/01-file-upload-solution/scanner-blindspot/build/
+cases/01-file-upload-solution/scanner-blindspot/results/
+
+.idea/
+.vscode/
+.DS_Store

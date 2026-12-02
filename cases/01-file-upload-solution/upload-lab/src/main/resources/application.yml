@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+lab:
+  storage:
+    # naive: 조치 전 (비교용) / secure: 조치 후
+    mode: secure
+    # 웹 루트 밖에 저장한다.
+    upload-dir: ./data/upload
+    # 업·다운로드 허용경로 (필수). 실제 파일이 쌓이는 폴더를 적는다. 루트(/)나 웹 루트만 적으면 기동하지 않는다.
+    allowed-upload-dirs:
+      - ./data/upload
+    allowed-download-dirs:
+      - ./data/upload
+    web-root: ./src/main/resources/static
